@@ -1,4 +1,7 @@
-/* Phyio.h  v1.2-2   Definition of Physical I/O routines */
+#ifndef PHYIO_H
+#define PHYIO_H
+
+    /* Phyio.h  v1.2-2   Definition of Physical I/O routines */
 
 /*
         This is part of ODS2 written by Paul Nankervis,
@@ -30,11 +33,13 @@
 
 */
 
+#include <stdio.h>
+
 #define PHYIO_READONLY 1
 
 struct phyio_info {
     unsigned status;
-    unsigned sectors;
+    unsigned long long sectors;
     unsigned sectorsize;
 };
 
@@ -42,3 +47,6 @@ void phyio_show(void);
 unsigned phyio_init(int devlen,char *devnam,unsigned *handle,struct phyio_info *info);
 unsigned phyio_read(unsigned handle,unsigned block,unsigned length,char *buffer);
 unsigned phyio_write(unsigned handle,unsigned block,unsigned length,char *buffer);
+void phyio_help(FILE *fp );
+
+#endif
